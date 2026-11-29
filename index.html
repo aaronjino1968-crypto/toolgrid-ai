@@ -130,6 +130,18 @@ a{color:#fff}
 <label>🗣️ AI Style</label><select id="setStyle"><option>Friendly Bro</option><option>Professional</option><option>Funny</option><option>Teacher</option></select>
 <label>🔤 Chat Text Size</label><select id="setFontSize"><option>Medium - Normal</option><option>Small</option><option>Large - Easy to Read</option></select>
 <label>🎨 App Theme</label><select id="setTheme"><option>Dark - Black</option><option>Dark Blue</option><option>Dark Purple</option></select>
+<div style="margin:15px 0;padding:15px;background:#1e1e1e;border-radius:15px;border:1px solid #2a2a2a;">
+<h3 style="margin:0 0 10px 0;">🤖 AI & API Key</h3>
+<p id="apiStatus" style="font-size:13px;color:#aaa;">Offline AI</p>
+<select id="apiProvider" style="width:100%;padding:12px;border-radius:10px;background:#2a2a2a;color:white;border:none;margin-bottom:10px;">
+<option value="gemini">Gemini</option>
+<option value="groq">Groq</option>
+<option value="openai">OpenAI</option>
+</select>
+<input id="apiKey" type="password" placeholder="Paste your API Key here" style="width:100%;padding:12px;border-radius:10px;background:#2a2a2a;color:white;border:none;box-sizing:border-box;">
+<button onclick="saveApi()" style="width:100%;padding:12px;margin-top:10px;border:none;border-radius:10px;background:linear-gradient(135deg,#7c5cff,#00d4ff);color:white;font-weight:bold;">SAVE KEY ✅</button>
+<button onclick="testApi()" style="width:100%;padding:12px;margin-top:8px;border:1px solid #444;border-radius:10px;background:transparent;color:white;">Test Key</button>
+  </div>
 <h3 style="font-size:14px;color:#aaa;margin-top:18px">🔔 APP SETTINGS</h3>
 <div style="background:#171717;border:1px solid #2e2e2e;border-radius:12px;padding:12px;margin-top:8px"><label style="margin:0;display:flex;justify-content:space-between;align-items:center">💾 Save Chat History <input type="checkbox" id="setSaveChat" checked style="width:20px;height:20px;accent-color:#fff"></label><p style="font-size:11px;color:#888;margin-top:4px">Keep chats when you close app</p></div>
 <div style="background:#171717;border:1px solid #2e2e2e;border-radius:12px;padding:12px;margin-top:8px"><label style="margin:0;display:flex;justify-content:space-between;align-items:center">🔊 Sound on Send <input type="checkbox" id="setSound" checked style="width:20px;height:20px;accent-color:#fff"></label><p style="font-size:11px;color:#888;margin-top:4px">Play sound when AI replies</p></div>
