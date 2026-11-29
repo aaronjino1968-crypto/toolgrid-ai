@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="ToolGrid Bot — a clean AI chat workspace.">
+  <link rel="manifest" href="./manifest.json">
+  <title>ToolGrid Bot</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080d18;--panel:rgba(18,29,48,.72);--panel2:rgba(25,39,62,.78);--line:rgba(148,173,210,.16);--text:#eef4ff;--muted:#91a2bd;--accent:#3987ff;--accent2:#69b7ff;--user:linear-gradient(135deg,#1768dc,#398cff);--shadow:0 18px 55px #0005}
+    [data-theme="light"]{color-scheme:light;--bg:#edf3fb;--panel:rgba(255,255,255,.78);--panel2:rgba(246,249,255,.9);--line:rgba(52,83,128,.16);--text:#142238;--muted:#63738c;--accent:#176be5;--accent2:#4b9bff;--user:linear-gradient(135deg,#1768dc,#398cff);--shadow:0 18px 55px #38577a20}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#17447a55,transparent 38%),radial-gradient(ellipse at 90% 85%,#173c6850,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+    button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{min-height:100vh;display:grid;grid-template-columns:270px 1fr;max-width:1500px;margin:auto;padding:16px;gap:16px}
+    .glass{background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:var(--shadow)}
+    .sidebar{border-radius:24px;padding:18px;display:flex;flex-direction:column;min-height:calc(100vh - 32px);position:sticky;top:16px;height:calc(100vh - 32px)}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:18px;letter-spacing:.1px}.brand-mark{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#7cc4ff,#176be5);color:white;box-shadow:0 8px 24px #247cff55;font-size:20px}
+    .new-chat{margin:25px 0 18px;padding:12px 14px;border-radius:13px;border:1px solid #3987ff66;background:#2479ef18;text-align:left;font-weight:650}
+    .side-label{font-size:11px;color:var(--muted);font-weight:750;letter-spacing:1.2px;margin:8px 4px}.history{overflow:auto;flex:1}.history-item{width:100%;text-align:left;border:0;background:transparent;padding:10px;border-radius:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.history-item.active,.history-item:hover{background:var(--panel2);color:var(--text)}
+    .side-bottom{border-top:1px solid var(--line);padding-top:14px;margin-top:12px}.profile{display:flex;align-items:center;gap:10px;padding:9px}.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#7cc4ff,#176be5);display:grid;place-items:center;color:white;font-weight:800}.profile small{display:block;color:var(--muted)}
+    .main{min-width:0;display:flex;flex-direction:column;min-height:calc(100vh - 32px);border-radius:24px;overflow:hidden}.topbar{height:66px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.top-title{font-weight:750}.top-actions{display:flex;gap:8px}.icon-btn{width:39px;height:39px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center}
+    .chat{width:min(820px,100%);margin:0 auto;padding:28px 22px 18px;flex:1}.welcome{text-align:center;padding:12vh 10px 30px}.orb{width:74px;height:74px;margin:0 auto 20px;border-radius:25px;display:grid;place-items:center;font-size:34px;color:white;background:linear-gradient(145deg,#7cc4ff,#176be5);box-shadow:0 12px 45px #247cff55}.welcome h1{font-size:clamp(27px,5vw,39px);line-height:1.15;margin:0 0 10px;letter-spacing:-1px}.welcome p{color:var(--muted);margin:0}.chips{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:26px auto 0;max-width:650px}.chip{padding:9px 13px;border-radius:99px;border:1px solid var(--line);background:var(--panel2);font-size:13px;color:var(--muted)}.chip:hover{border-color:#3987ff88;color:var(--text)}
+    .message{display:flex;gap:11px;margin:22px 0;align-items:flex-start}.message.user{flex-direction:row-reverse}.bubble{max-width:min(78%,680px);padding:13px 16px;border:1px solid var(--line);background:var(--panel2);border-radius:17px;white-space:pre-wrap;overflow-wrap:anywhere}.user .bubble{background:var(--user);color:white;border:0;border-bottom-right-radius:5px}.bot .bubble{border-bottom-left-radius:5px}.mini{width:30px;height:30px;flex:0 0 30px;border-radius:10px;display:grid;place-items:center;background:#2479ef22;color:var(--accent2);font-weight:800}.user .mini{display:none}
+    .thinking{display:flex;gap:5px;padding:5px}.thinking i{width:7px;height:7px;border-radius:50%;background:var(--accent2);animation:pulse 1s infinite}.thinking i:nth-child(2){animation-delay:.15s}.thinking i:nth-child(3){animation-delay:.3s}@keyframes pulse{50%{opacity:.25;transform:translateY(-3px)}}
+    .composer-wrap{padding:12px 20px 20px;background:linear-gradient(transparent,var(--bg) 35%)}.composer{width:min(820px,100%);margin:auto;border:1px solid #5799ed55;background:var(--panel2);border-radius:20px;padding:9px 10px 9px 16px;display:flex;align-items:flex-end;gap:10px;box-shadow:0 12px 35px #0002}.composer textarea{flex:1;resize:none;max-height:150px;min-height:28px;border:0;outline:0;background:transparent;color:var(--text);padding:5px 0}.composer textarea::placeholder{color:var(--muted)}.send{width:42px;height:42px;border:0;border-radius:14px;background:linear-gradient(145deg,#66b6ff,#176be5);color:white;font-size:20px;font-weight:800}.send:disabled{opacity:.45;cursor:not-allowed}.hint{text-align:center;color:var(--muted);font-size:11px;margin:9px 0 0}
+    .mobile-menu{display:none}.status{font-size:12px;color:var(--muted)}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);padding:10px 15px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);box-shadow:var(--shadow);display:none;z-index:10}
+    @media(max-width:760px){.app{display:block;padding:0}.sidebar{position:fixed;z-index:5;left:-290px;top:0;height:100dvh;width:270px;border-radius:0 22px 22px 0;transition:left .25s}.sidebar.open{left:0}.main{min-height:100dvh;border-radius:0}.mobile-menu{display:grid}.topbar{padding:0 14px}.chat{padding:20px 14px}.welcome{padding-top:13vh}.bubble{max-width:86%}.composer-wrap{padding:10px 12px 15px}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar glass" id="sidebar">
+    <div class="brand"><div class="brand-mark">✦</div><span>ToolGrid <span style="color:var(--accent2)">Bot</span></span></div>
+    <button class="new-chat" id="newChat">＋ &nbsp; New chat</button>
+    <div class="side-label">RECENT CHATS</div>
+    <div class="history" id="history"></div>
+    <div class="side-bottom">
+      <div class="profile"><div class="avatar" id="avatar">T</div><div><b id="profileName">ToolGrid User</b><small>Personal workspace</small></div></div>
+      <button class="history-item" id="themeToggle">◐ &nbsp; Switch theme</button>
+      <button class="history-item" id="clearHistory">⌫ &nbsp; Clear chat history</button>
+    </div>
+  </aside>
+  <main class="main glass">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:10px"><button class="icon-btn mobile-menu" id="menuBtn" aria-label="Open menu">☰</button><div><div class="top-title">ToolGrid Bot</div><div class="status" id="connectionStatus">AI assistant</div></div></div>
+      <div class="top-actions"><button class="icon-btn" id="newChatTop" aria-label="New chat">＋</button></div>
+    </header>
+    <section class="chat" id="chat" aria-live="polite">
+      <div class="welcome" id="welcome">
+        <div class="orb">✦</div><h1>What can I help you with?</h1><p>Ask a question, explore an idea, or build something.</p>
+        <div class="chips"><button class="chip">Explain a difficult topic simply</button><button class="chip">Write a professional email</button><button class="chip">Help me build a website</button><button class="chip">Give me a creative idea</button></div>
+      </div>
+    </section>
+    <footer class="composer-wrap">
+      <form class="composer" id="chatForm"><textarea id="messageInput" rows="1" maxlength="12000" placeholder="Message ToolGrid Bot..." aria-label="Message ToolGrid Bot"></textarea><button class="send" id="sendBtn" type="submit" aria-label="Send message">↑</button></form>
+      <div class="hint">ToolGrid Bot can make mistakes. Check important information.</div>
+    </footer>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+'use strict';
+// The Gemini API key stays in Cloudflare Worker secrets, never in this file.
+const WORKER_URL = 'https://toolgrid-bot-api.aaronjino1968.workers.dev/';
+const STORAGE_KEY = 'toolgrid_bot_chats_v1';
+const THEME_KEY = 'toolgrid_bot_theme';
+const $ = (id) => document.getElementById(id);
+let chats = loadChats();
+let activeChatId = chats[0]?.id || null;
+let busy = false;
+
+function loadChats(){try{const data=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');return Array.isArray(data)?data:[]}catch{return []}}
+function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(chats))}catch{notify('Storage is full. Clear older chats to continue.')}}
+function notify(message){const el=$('toast');el.textContent=message;el.style.display='block';clearTimeout(notify.timer);notify.timer=setTimeout(()=>el.style.display='none',2600)}
+function activeChat(){return chats.find(c=>c.id===activeChatId)}
+function makeChat(){const c={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),title:'New chat',messages:[],updatedAt:Date.now()};chats.unshift(c);activeChatId=c.id;persist();render();$('messageInput').focus()}
+function renderHistory(){const host=$('history');host.replaceChildren();for(const c of chats){const b=document.createElement('button');b.className='history-item'+(c.id===activeChatId?' active':'');b.textContent=c.title||'New chat';b.title=c.title;b.addEventListener('click',()=>{activeChatId=c.id;render();$('sidebar').classList.remove('open')});host.append(b)}}
+function renderMessages(){const host=$('chat');host.replaceChildren();const c=activeChat();if(!c||!c.messages.length){const welcome=document.createElement('div');welcome.className='welcome';welcome.id='welcome';welcome.innerHTML='<div class="orb">✦</div><h1>What can I help you with?</h1><p>Ask a question, explore an idea, or build something.</p><div class="chips"><button class="chip">Explain a difficult topic simply</button><button class="chip">Write a professional email</button><button class="chip">Help me build a website</button><button class="chip">Give me a creative idea</button></div>';host.append(welcome);welcome.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>sendMessage(b.textContent)));return}
+  for(const m of c.messages){const row=document.createElement('div');row.className='message '+(m.role==='user'?'user':'bot');if(m.role!=='user'){const icon=document.createElement('div');icon.className='mini';icon.textContent='✦';row.append(icon)}const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=m.text;row.append(bubble);host.append(row)}
+  host.scrollTop=host.scrollHeight;window.scrollTo(0,document.body.scrollHeight)}
+function render(){renderHistory();renderMessages()}
+function addMessage(role,text){const c=activeChat();if(!c)return;c.messages.push({role,text,at:Date.now()});if(role==='user'&&c.title==='New chat')c.title=text.slice(0,42)+(text.length>42?'…':'');c.updatedAt=Date.now();chats.sort((a,b)=>b.updatedAt-a.updatedAt);persist()}
+function showThinking(){const row=document.createElement('div');row.id='thinkingRow';row.className='message bot';row.innerHTML='<div class="mini">✦</div><div class="bubble"><div class="thinking"><i></i><i></i><i></i></div></div>';$('chat').append(row);row.scrollIntoView({behavior:'smooth',block:'end'})}
+async function sendMessage(raw){const text=String(raw||'').trim();if(!text||busy)return;if(!activeChat())makeChat();busy=true;$('sendBtn').disabled=true;$('messageInput').disabled=true;addMessage('user',text);renderMessages();showThinking();
+  try{const response=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});let data;try{data=await response.json()}catch{throw new Error('The AI server returned an invalid response.')}
+    if(!response.ok)throw new Error(data.error||`Server error (${response.status})`);if(typeof data.reply!=='string'||!data.reply.trim())throw new Error('The server response did not contain a reply.');addMessage('assistant',data.reply);
+  }catch(error){const msg=error.name==='TypeError'?'Could not connect to the AI server. Check your internet connection and Worker deployment.':error.message||'Something went wrong.';addMessage('assistant','Connection error: '+msg)}
+  finally{busy=false;$('sendBtn').disabled=false;$('messageInput').disabled=false;$('thinkingRow')?.remove();renderMessages();$('messageInput').focus()}}
+function setTheme(theme){document.documentElement.dataset.theme=theme;localStorage.setItem(THEME_KEY,theme);$('themeToggle').textContent=theme==='dark'?'☼  Switch to light theme':'☾  Switch to dark theme';document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#0b1220':'#edf3fb'}
+$('chatForm').addEventListener('submit',e=>{e.preventDefault();const input=$('messageInput');const value=input.value;input.value='';input.style.height='auto';sendMessage(value)});
+$('messageInput').addEventListener('input',e=>{e.target.style.height='auto';e.target.style.height=Math.min(e.target.scrollHeight,150)+'px'});
+$('messageInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('chatForm').requestSubmit()}});
+$('newChat').addEventListener('click',()=>makeChat());$('newChatTop').addEventListener('click',()=>makeChat());
+$('themeToggle').addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+$('clearHistory').addEventListener('click',()=>{if(confirm('Delete all saved conversations from this device?')){chats=[];activeChatId=null;persist();render();notify('Chat history cleared.')}});
+$('menuBtn').addEventListener('click',()=>$('sidebar').classList.toggle('open'));
+$('profileName').textContent=localStorage.getItem('toolgrid_bot_name')||'ToolGrid User';$('avatar').textContent=$('profileName').textContent.charAt(0).toUpperCase();
+setTheme(localStorage.getItem(THEME_KEY)||'dark');if(!activeChatId&&chats.length===0)makeChat();else render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>
