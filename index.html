@@ -272,7 +272,28 @@ function saveKey(){
   localStorage.setItem("my_ai_key", key);
   document.getElementById("keyStatus").innerText = "✅ Key Saved! App is ready.";
   alert("Key Saved!");
+}function saveApi(){
+  var k=document.getElementById('apiKey').value.trim();
+  var p=document.getElementById('apiProvider').value;
+  if(!k){ alert('Paste key first'); return; }
+  localStorage.setItem('toolgrid_api_key',k);
+  localStorage.setItem('toolgrid_api_provider',p);
+  document.getElementById('apiStatus').innerText = p.toUpperCase()+' AI ✅ Saved';
+  document.getElementById('apiStatus').style.color='#00ff88';
+  alert('Key Saved ✅');
 }
+function testApi(){
+  var k=localStorage.getItem('toolgrid_api_key');
+  if(!k){ alert('Save key first'); return; }
+  alert('Key found: '+k.substring(0,8)+'... Ready to use ✅');
+  document.getElementById('apiStatus').innerText='Key Found ✅';
+}
+window.addEventListener('load',function(){
+  var k=localStorage.getItem('toolgrid_api_key');
+  var p=localStorage.getItem('toolgrid_api_provider');
+  if(k){ document.getElementById('apiKey').value=k; }
+  if(p){ document.getElementById('apiProvider').value=p; document.getElementById('apiStatus').innerText=p.toUpperCase()+' AI ✅'; }
+});
 </script>
 </body>
 </html>
